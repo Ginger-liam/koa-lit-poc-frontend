@@ -1,0 +1,20 @@
+{
+  "name": "lit-poc",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Liam Willis",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "watch": "vite watch",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  }
+}
