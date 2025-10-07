@@ -1,7 +1,7 @@
 :root {
   /* Design tokens */
   color-scheme: dark;
-  --page-bg: #0f172a;
+  --page-bg: #2b2d42;
   --page-text: rgba(255, 255, 255, 0.92);
   --brand-accent: #6366f1;
   --card-bg: rgba(15, 23, 42, 0.9);
