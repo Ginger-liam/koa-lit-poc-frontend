@@ -44,7 +44,7 @@ export class ContentCard extends LitElement {
   async firstUpdated() {
     try {
       // replace with user favorites value
-      this.favorites = [1, 2, 3];
+      this.favorites = [1, 2, 3, 4, 5, 7, 8, 9];
       this.isFavorited = this.favorites?.includes(this.vkm?.id ?? -1);
     } catch (err) {
       // this.error = (err as Error).message;
@@ -53,12 +53,25 @@ export class ContentCard extends LitElement {
     }
   }
 
+  private _setFavorite(e: Event) {
+    if (this.favorites?.includes(this.vkm?.id ?? -1)) {
+      this.favorites = this.favorites?.filter((id) => id !== this.vkm?.id);
+    } else {
+      if (this.vkm?.id !== undefined) {
+        this.favorites = [...(this.favorites ?? []), this.vkm.id];
+      }
+    }
+
+    console.log('Updated Array: ', this.favorites);
+    this.isFavorited = !this.isFavorited;
+  }
+
   render() {
     return html`
       <div class="content-card">
         <div class="card-header">
           <h1>${this.vkm?.name}</h1>
-          <button class="favorite-button">
+          <button class="favorite-button" @click="${this._setFavorite}">
             ${this.isFavorited
               ? html`<svg
                   xmlns="http://www.w3.org/2000/svg"
