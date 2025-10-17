@@ -132,7 +132,7 @@ export class ContentCard extends LitElement {
 
   render() {
     return html`
-  <div class="content-card" @click=${this._openDetails}>
+      <div class="content-card" @click=${this._openDetails}>
         <div class="card-header">
           <h1 class="title">${this.vkm?.name}</h1>
           <button class="favorite-button" @click="${this._setFavorite}">

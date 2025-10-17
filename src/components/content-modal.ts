@@ -36,7 +36,7 @@ export class ContentModal extends LitElement {
       max-height: 85vh;
       border-radius: 12px;
       overflow: auto;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
 
     .header {
@@ -117,13 +117,21 @@ export class ContentModal extends LitElement {
             <button class="close-btn" @click=${this.close} aria-label="Close">✕</button>
           </header>
           <section class="body">
-            ${v?.shortdescription ? html`<p><strong>Short:</strong> ${v.shortdescription}</p>` : nothing}
-            ${v?.description ? html`<p><strong>Description:</strong> ${v.description}</p>` : nothing}
+            ${v?.shortdescription
+              ? html`<p><strong>Short:</strong> ${v.shortdescription}</p>`
+              : nothing}
+            ${v?.description
+              ? html`<p><strong>Description:</strong> ${v.description}</p>`
+              : nothing}
             ${v?.content ? html`<p><strong>Content:</strong> ${v.content}</p>` : nothing}
             ${v?.location ? html`<p><strong>Location:</strong> ${v.location}</p>` : nothing}
-            ${v?.studycredit != null ? html`<p><strong>Study credit:</strong> ${v.studycredit}</p>` : nothing}
+            ${v?.studycredit != null
+              ? html`<p><strong>Study credit:</strong> ${v.studycredit}</p>`
+              : nothing}
             ${v?.level ? html`<p><strong>Level:</strong> ${v.level}</p>` : nothing}
-            ${v?.learningoutcomes ? html`<p><strong>Learning outcomes:</strong> ${v.learningoutcomes}</p>` : nothing}
+            ${v?.learningoutcomes
+              ? html`<p><strong>Learning outcomes:</strong> ${v.learningoutcomes}</p>`
+              : nothing}
           </section>
         </article>
       </div>
