@@ -2,6 +2,7 @@ import { html, css, LitElement } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { VKM } from '../types/vkm';
 import { userStore } from '../state/user-store';
+import './content-modal';
 
 @customElement('content-card')
 export class ContentCard extends LitElement {
@@ -10,10 +11,21 @@ export class ContentCard extends LitElement {
   private unsubscribe?: () => void;
 
   static styles = css`
+    :host {
+      display: block; /* ensure each card is a block-level grid item */
+      box-sizing: border-box;
+    }
+
     .content-card {
       background-color: #6b7484;
       border-radius: 1rem;
       padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      /* Ensure all cards are the same height regardless of content */
+      height: var(--content-card-height, 260px);
+      overflow: hidden;
     }
 
     .content-card:hover {
@@ -32,13 +44,58 @@ export class ContentCard extends LitElement {
     }
 
     .favorite-button {
-      width: 1.5rem;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto; /* prevent shrinking/growing */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       background: none;
       color: inherit;
       border: none;
       padding: 0;
       outline: inherit;
+    }
+
+    .favorite-button svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: block;
+      pointer-events: none; /* click lands on the button */
+    }
+
+    /* Title: single-line ellipsis */
+    .title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+      flex: 1 1 auto; /* let title take space, keep button fixed */
+      min-width: 0; /* required for ellipsis in flex containers */
+    }
+
+    /* Description: clamp to 3 lines with ellipsis */
+    .description {
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+      flex: 1; /* take remaining space to keep cards balanced */
+    }
+
+    /* Location: single-line ellipsis */
+    .location {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.85;
+      margin: 0;
     }
   `;
 
@@ -58,15 +115,26 @@ export class ContentCard extends LitElement {
   }
 
   private _setFavorite(e: Event) {
+    e.stopPropagation();
     if (this.vkm?.id == null) return;
     userStore.toggleFavorite(this.vkm.id);
   }
 
+  private _openDetails = () => {
+    if (!this.vkm) return;
+    let modal = document.querySelector('content-modal') as any;
+    if (!modal) {
+      modal = document.createElement('content-modal');
+      document.body.appendChild(modal);
+    }
+    modal.openWith(this.vkm);
+  };
+
   render() {
     return html`
-      <div class="content-card">
+  <div class="content-card" @click=${this._openDetails}>
         <div class="card-header">
-          <h1>${this.vkm?.name}</h1>
+          <h1 class="title">${this.vkm?.name}</h1>
           <button class="favorite-button" @click="${this._setFavorite}">
             ${this.isFavorited
               ? html`<svg
@@ -97,8 +165,8 @@ export class ContentCard extends LitElement {
                 </svg> `}
           </button>
         </div>
-        <p>${this.vkm?.description}</p>
-        <p>${this.vkm?.location}</p>
+        <p class="description">${this.vkm?.description}</p>
+        <p class="location">${this.vkm?.location}</p>
       </div>
     `;
   }
