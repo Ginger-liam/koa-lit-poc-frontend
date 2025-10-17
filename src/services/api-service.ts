@@ -1,129 +1,27 @@
-export async function getVKMById(id: number) {
-  return {
-    id: 1,
-    name: 'test',
-    shortdescription: 'test shortdescription',
-    description: 'description',
-    content: 'this is the content',
-    studycredit: 1,
-    location: 'breda',
-    contact_id: 1,
-    level: 'ABC123',
-    learningoutcomes: 'learningoutcomes',
-  };
+import type { VKM } from '../types/vkm';
+
+const TOKEN: string | undefined = import.meta.env.VITE_API_TOKEN;
+const BASE_URL: string | undefined = import.meta.env.VITE_API_BASE;
+
+// Simple authenticated fetch
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const url = BASE_URL + path;
+
+  const headers = new Headers(init.headers ?? {});
+  if (!headers.has('Accept')) headers.set('Accept', 'application/json');
+  if (TOKEN && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${TOKEN}`);
+  }
+
+  return fetch(url, { ...init, headers });
 }
 
-// TODO: add pagination
-export async function getVKMs() {
-  return [
-    {
-      id: 1,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description:
-        'description test shortdescriptiontest shortdescriptiontest shortdescriptiontest shortdescriptiontest shortdescriptiontest shortdescription',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 2,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 3,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 4,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 5,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 6,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 7,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 8,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-    {
-      id: 9,
-      name: 'test',
-      shortdescription: 'test shortdescription',
-      description: 'description',
-      content: 'this is the content',
-      studycredit: 1,
-      location: 'breda',
-      contact_id: 1,
-      level: 'ABC123',
-      learningoutcomes: 'learningoutcomes',
-    },
-  ];
+// VKMs API
+export async function getVKMs(): Promise<VKM[]> {
+  const res = await apiFetch('/vkms');
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`GET /vkms failed: ${res.status} ${res.statusText} ${text}`.trim());
+  }
+  return res.json() as Promise<VKM[]>;
 }
