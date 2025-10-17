@@ -1,12 +1,13 @@
 import { html, css, LitElement } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { VKM } from '../types/vkm';
+import { userStore } from '../state/user-store';
 
 @customElement('content-card')
 export class ContentCard extends LitElement {
   @property({ type: Object }) vkm?: VKM;
-  @state() private favorites?: number[];
-  @state() private isFavorited?: boolean;
+  @state() private isFavorited = false;
+  private unsubscribe?: () => void;
 
   static styles = css`
     .content-card {
@@ -41,29 +42,24 @@ export class ContentCard extends LitElement {
     }
   `;
 
-  async firstUpdated() {
-    try {
-      // replace with user favorites value
-      this.favorites = [1, 2, 3, 4, 5, 7, 8, 9];
-      this.isFavorited = this.favorites?.includes(this.vkm?.id ?? -1);
-    } catch (err) {
-      // this.error = (err as Error).message;
-    } finally {
-      // this.loading = false;
-    }
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.unsubscribe = userStore.subscribe(() => {
+      this.isFavorited = this.vkm?.id != null ? userStore.isFavorite(this.vkm.id) : false;
+      this.requestUpdate();
+    });
+    // Initialize once in case the user is already loaded
+    this.isFavorited = this.vkm?.id != null ? userStore.isFavorite(this.vkm.id) : false;
+  }
+
+  disconnectedCallback(): void {
+    this.unsubscribe?.();
+    super.disconnectedCallback();
   }
 
   private _setFavorite(e: Event) {
-    if (this.favorites?.includes(this.vkm?.id ?? -1)) {
-      this.favorites = this.favorites?.filter((id) => id !== this.vkm?.id);
-    } else {
-      if (this.vkm?.id !== undefined) {
-        this.favorites = [...(this.favorites ?? []), this.vkm.id];
-      }
-    }
-
-    console.log('Updated Array: ', this.favorites);
-    this.isFavorited = !this.isFavorited;
+    if (this.vkm?.id == null) return;
+    userStore.toggleFavorite(this.vkm.id);
   }
 
   render() {
