@@ -21,14 +21,37 @@ export class ContentModal extends LitElement {
       overflow: auto;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
-    .header { display: flex; align-items: flex-start; justify-content: space-between; column-gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid #e5e7eb; }
-    .title { margin: 0; font-size: 1.125rem; font-weight: 600; flex: 1 1 auto; }
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      column-gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      flex: 1 1 auto;
+    }
     .body {
       padding: 1rem 1.25rem 1.25rem;
       display: grid;
       gap: 0.75rem;
     }
-    .close-btn { width: 2rem; height: 2rem; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none; background: none; color: inherit; }
+    .close-btn {
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
   `;
 
   private _dialog?: HTMLElement;
