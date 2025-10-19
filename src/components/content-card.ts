@@ -39,8 +39,9 @@ export class ContentCard extends LitElement {
 
     .card-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start; /* top-align so multi-line titles don't misalign */
       justify-content: space-between;
+      column-gap: 0.75rem;
     }
 
     .favorite-button {
@@ -69,12 +70,12 @@ export class ContentCard extends LitElement {
     .title {
       font-size: 1.125rem;
       font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       margin: 0;
       flex: 1 1 auto; /* let title take space, keep button fixed */
-      min-width: 0; /* required for ellipsis in flex containers */
+      /* Allow wrapping for long titles */
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Description: clamp to 3 lines with ellipsis */

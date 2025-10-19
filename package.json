@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@vaadin/router": "^2.0.0",
+    "@vaadin/dialog": "^24.6.0",
     "lit": "^3.3.1"
   },
   "devDependencies": {

@@ -2,6 +2,7 @@ import { Router } from '@vaadin/router';
 import './pages/home';
 import './pages/about';
 import './layout/header';
+import './pages/favorites';
 import './styles/global.css';
 import { userStore } from './state/user-store';
 
@@ -9,6 +10,7 @@ const router = new Router(document.getElementById('app-root'));
 
 router.setRoutes([
   { path: '/', component: 'home-page' },
+  { path: '/favorites', component: 'favorites-page' },
   { path: '/about', component: 'about-page' },
 ]);
 

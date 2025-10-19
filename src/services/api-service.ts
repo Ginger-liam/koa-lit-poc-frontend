@@ -25,3 +25,28 @@ export async function getVKMs(): Promise<VKM[]> {
   }
   return res.json() as Promise<VKM[]>;
 }
+
+export type CreateVKMInput = {
+  name: string;
+  shortdescription?: string;
+  description: string;
+  content?: string;
+  studycredit: number;
+  location: string;
+  contact_id?: number;
+  level: string;
+  learningoutcomes: string;
+};
+
+export async function createVKM(input: CreateVKMInput): Promise<VKM> {
+  const res = await apiFetch('/vkms', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`POST /vkms failed: ${res.status} ${res.statusText} ${text}`.trim());
+  }
+  return res.json() as Promise<VKM>;
+}
